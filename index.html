@@ -1,0 +1,2124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品管部 · 新人入职手册 · V1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Apple-inspired palette (Pinguo tokens) */
+    --bg-white: #ffffff;
+    --bg-mist: #f5f5f7;
+    --bg-fog:  #fbfbfd;
+    --bg-grey: #f2f2f7;
+    --bg-tint: #e8f2ff;
+
+    --ink-900: #000000;
+    --ink-800: #1d1d1f;
+    --ink-700: #3c3c43;
+    --ink-600: #48484a;
+    --ink-500: #6e6e73;
+    --ink-400: #86868b;
+    --ink-300: #aeaeb2;
+    --ink-200: #d2d2d7;
+    --ink-100: #e5e5ea;
+    --ink-50:  #f5f5f7;
+
+    --blue-500: #007aff;
+    --blue-400: #2e8dff;
+    --blue-100: #e8f2ff;
+    --deep-blue: #17324d;
+    --deep-blue-2: #244b70;
+    --deep-blue-text: #f4f8ff;
+    --deep-blue-muted: rgba(244,248,255,.72);
+    --green:    #34c759;
+    --red:      #ff3b30;
+    --orange:   #ff9500;
+    --purple:   #5856d6;
+    --gold:     #f5b35a;
+
+    --radius-card: 22px;
+    --radius-pill: 999px;
+    --radius-tile: 16px;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0,0,0,.04), 0 1px 3px -1px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 8px -2px rgba(0,0,0,.06), 0 2px 4px -2px rgba(0,0,0,.04);
+    --shadow-lg: 0 8px 24px -8px rgba(0,0,0,.10), 0 4px 8px -4px rgba(0,0,0,.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-white);
+    color: var(--ink-800);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", "DM Sans", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow: hidden;
+  }
+
+  /* ===== Stage ===== */
+  .stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ===== Deck navigation ===== */
+  .deck {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform .9s cubic-bezier(.6,.05,.1,1);
+    will-change: transform;
+  }
+
+  .slide {
+    flex: 0 0 100vw;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== Slide inner frame (16:9, scaled) ===== */
+  .frame {
+    width: 1440px;
+    height: 810px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transform-origin: center center;
+  }
+
+  /* Scale frame to viewport */
+  @media (max-aspect-ratio: 16/9) {
+    .frame { transform: scale(calc(100vw / 1440)); }
+  }
+  @media (min-aspect-ratio: 16/9) {
+    .frame { transform: scale(calc(100vh / 810)); }
+  }
+
+  /* ===== Page chrome ===== */
+  .chrome {
+    position: absolute;
+    top: 36px;
+    left: 56px;
+    right: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    color: var(--ink-500);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  .chrome .brand {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: none;
+  }
+  .chrome .meta { display: flex; gap: 14px; align-items: center; }
+  .chrome .dot-sep {
+    width: 3px; height: 3px; border-radius: 50%;
+    background: currentColor; opacity: .4;
+    display: inline-block;
+  }
+  .chrome-light { color: rgba(255,255,255,.55); }
+  .chrome-light .brand { color: rgba(255,255,255,.85); }
+
+  .page-no {
+    position: absolute;
+    bottom: 32px;
+    right: 56px;
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-400);
+    letter-spacing: .12em;
+    z-index: 10;
+  }
+  .page-no-light { color: rgba(255,255,255,.5); }
+
+  .progress {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: var(--blue-500);
+    transition: width .6s ease;
+    z-index: 100;
+  }
+
+  /* ===== Slide variants ===== */
+  .dark-slide { background: var(--bg-white); color: var(--ink-800); }
+  .light-slide { background: var(--bg-white); color: var(--ink-800); }
+  .mist-slide { background: var(--bg-mist); color: var(--ink-800); }
+  .tint-slide { background: linear-gradient(160deg, #f5f5f7 0%, #e8f2ff 100%); color: var(--ink-800); }
+
+  /* ============================================
+     SLIDE 1 — Cover
+     ============================================ */
+  .cover { background: var(--bg-white); color: var(--ink-800); }
+  .cover-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 50% at 50% 28%, rgba(0,122,255,.14) 0%, rgba(255,255,255,0) 72%),
+      radial-gradient(46% 40% at 82% 78%, rgba(52,199,89,.10) 0%, rgba(255,255,255,0) 70%),
+      var(--bg-white);
+  }
+  .cover-grain {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(180deg, rgba(0,122,255,.04) 0%, rgba(255,255,255,0) 34%);
+    pointer-events: none;
+  }
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 80px;
+  }
+  .cover-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    margin-bottom: 32px;
+  }
+  .cover-title {
+    font-size: 128px;
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1;
+    color: var(--ink-900);
+    margin-bottom: 24px;
+  }
+  .cover-sub {
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--ink-500);
+    letter-spacing: -.01em;
+    margin-bottom: 48px;
+  }
+  .cover-meta {
+    display: inline-flex;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 20px;
+    border: 1px solid var(--ink-100);
+    border-radius: var(--radius-pill);
+    background: rgba(245,245,247,.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    font-size: 13px;
+    color: var(--ink-500);
+    letter-spacing: .04em;
+  }
+  .cover-meta .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue-500); }
+
+  /* ============================================
+     SLIDE 2 — Welcome
+     ============================================ */
+  .welcome { background: var(--bg-white); }
+  .welcome-inner {
+    text-align: center;
+    padding: 0 120px;
+  }
+  .hero-eyebrow {
+    font-size: 14px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 500;
+    margin-bottom: 36px;
+  }
+  .hero-title {
+    font-size: 116px;
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1.02;
+    color: var(--ink-900);
+    margin-bottom: 32px;
+  }
+  .hero-sub {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink-500);
+    letter-spacing: -.005em;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--ink-200);
+    margin: 48px auto;
+  }
+
+  /* ============================================
+     SLIDE 3 — Contents
+     ============================================ */
+  .contents { background: var(--bg-white); }
+  .contents-header {
+    padding: 96px 96px 48px;
+  }
+  .contents-header .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .contents-header h2 {
+    font-size: 72px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    color: var(--ink-900);
+  }
+  .contents-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 0 96px 96px;
+  }
+  .chapter {
+    padding: 32px 28px 32px;
+    border-radius: var(--radius-card);
+    background: var(--bg-mist);
+    border: 1px solid transparent;
+    transition: all .25s ease;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .chapter > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chapter:hover {
+    background: var(--bg-white);
+    border-color: var(--ink-200);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .chapter-num {
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-400);
+    letter-spacing: .14em;
+  }
+  .chapter-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    color: var(--ink-900);
+    line-height: 1.25;
+  }
+  .chapter-line {
+    width: 24px;
+    height: 2px;
+    background: var(--blue-500);
+    margin-top: -8px;
+  }
+  .chapter-desc {
+    font-size: 13px;
+    color: var(--ink-500);
+    line-height: 1.5;
+    margin-top: auto;
+  }
+
+  /* ============================================
+     SLIDE 4 — 入职需知 (info dense)
+     ============================================ */
+  .info { background: var(--bg-mist); }
+  .info-header {
+    padding: 96px 96px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .info-header .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .info-header h2 {
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    color: var(--ink-900);
+  }
+  .info-header .chip {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-white);
+    border: 1px solid var(--ink-200);
+    font-size: 12px;
+    color: var(--ink-500);
+    letter-spacing: .04em;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 20px;
+    padding: 0 96px 80px;
+  }
+  .info-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    padding: 28px 28px 28px;
+    border: 1px solid var(--ink-100);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .info-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -.005em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .info-card .ico {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: var(--blue-100);
+    color: var(--blue-500);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .info-card .ico svg { width: 16px; height: 16px; }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--ink-100);
+    font-size: 13px;
+  }
+  .time-row:last-child { border-bottom: 0; }
+  .time-row .k { color: var(--ink-500); }
+  .time-row .v { color: var(--ink-900); font-weight: 500; font-family: "DM Mono", monospace; font-size: 12.5px; }
+  .wifi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .wifi-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "DM Mono", monospace;
+    font-size: 13.5px;
+    color: var(--ink-900);
+  }
+  .wifi-line .k {
+    color: var(--ink-500);
+    width: 56px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .wifi-line .v { background: var(--bg-mist); padding: 7px 12px; border-radius: 8px; flex: 1; font-size: 13px; }
+  .note {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg-mist);
+    font-size: 12px;
+    color: var(--ink-500);
+    line-height: 1.55;
+    margin-top: auto;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .note .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255,149,0,.12);
+    color: #b25e00;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .note .tag::before {
+    content: "!";
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* ============================================
+     SLIDE 8 — 邮件签名 & Webex 署名
+     ============================================ */
+  .signature { background: var(--bg-white); }
+  .signature-inner {
+    padding: 72px 86px 56px;
+  }
+  .signature-header {
+    margin-bottom: 26px;
+  }
+  .signature-label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .signature-header h2 {
+    font-size: 54px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    color: var(--ink-900);
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .signature-modules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .signature-module {
+    background: var(--bg-mist);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--ink-100);
+    display: flex;
+    flex-direction: column;
+    min-height: 508px;
+    padding: 22px;
+  }
+  .signature-module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .signature-module-head .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--blue-100);
+    color: var(--blue-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "DM Mono", monospace;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .signature-module-head h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -.015em;
+  }
+  .signature-module .desc {
+    font-size: 12.5px;
+    color: var(--ink-500);
+    line-height: 1.5;
+    min-height: 38px;
+    margin-bottom: 16px;
+  }
+  .wecom-sample {
+    padding: 22px;
+    border-radius: var(--radius-tile);
+    background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-2) 100%);
+    color: var(--deep-blue-text);
+    box-shadow: 0 14px 34px -24px rgba(23,50,77,.45);
+    margin-bottom: 16px;
+  }
+  .wecom-sample .k {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--deep-blue-muted);
+    margin-bottom: 12px;
+  }
+  .wecom-sample .v {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .signature-note {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(210,210,215,.64);
+    color: var(--ink-500);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .sig-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sig-item {
+    background: rgba(255,255,255,.78);
+    border: 1px solid rgba(210,210,215,.64);
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+  .sig-item .sig-dept {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    color: var(--blue-500);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sig-main {
+    color: var(--ink-900);
+    font-size: 12.4px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .sig-phone,
+  .sig-caption {
+    font-family: "DM Mono", monospace;
+    color: var(--ink-500);
+    font-size: 11px;
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .sig-webex {
+    color: #179447;
+    font-size: 12.6px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sig-line {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    line-height: 1.35;
+  }
+  .sig-line + .sig-line { margin-top: 5px; }
+  .sig-line .type {
+    width: 48px;
+    color: var(--ink-400);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    flex-shrink: 0;
+  }
+  .sig-line .text {
+    color: var(--ink-900);
+    font-size: 13.2px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+    white-space: nowrap;
+  }
+  .sig-line.webex .text {
+    color: #2aa84a;
+  }
+  .sig-line.motto .text {
+    color: var(--blue-500);
+    font-weight: 600;
+  }
+
+  /* ============================================
+     SLIDE 6 — 组织架构 (clean rebuild)
+     ============================================ */
+  .org { background: var(--bg-white); }
+  .org-inner {
+    width: 100%;
+    padding: 86px 86px 58px;
+    display: grid;
+    grid-template-columns: minmax(390px, .78fr) minmax(0, 1.22fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .org-left .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .org-left h2 {
+    font-size: 56px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    color: var(--ink-900);
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .org-left p {
+    font-size: 16px;
+    color: var(--ink-500);
+    line-height: 1.55;
+    max-width: 460px;
+  }
+  .org-contact {
+    margin-top: 28px;
+    padding: 18px 22px;
+    background: var(--bg-mist);
+    border-radius: var(--radius-tile);
+    max-width: 460px;
+  }
+  .org-contact .row {
+    display: flex; gap: 14px; align-items: center;
+    padding: 4px 0;
+    font-size: 13.5px;
+  }
+  .org-contact .row .k {
+    width: 56px; color: var(--ink-500); font-size: 12px;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+  .org-contact .row .v { color: var(--ink-900); font-weight: 500; }
+
+  .org-right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+  .org-chart {
+    width: 100%;
+    max-width: 760px;
+    position: relative;
+    padding: 30px;
+    border-radius: 24px;
+    background: var(--bg-fog);
+    border: 1px solid var(--ink-100);
+  }
+
+  .org-top {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+  .org-top .vp {
+    min-width: 156px;
+  }
+  .org-top .sec {
+    min-width: 136px;
+    margin-top: 18px;
+  }
+
+  /* === Org nodes === */
+  .org-node {
+    background: var(--bg-white);
+    border: 1px solid var(--ink-200);
+    border-radius: var(--radius-tile);
+    padding: 13px 18px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    line-height: 1.25;
+    min-width: 0;
+  }
+  .org-node.vp {
+    background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-2) 100%);
+    color: var(--deep-blue-text);
+    border-color: rgba(36,75,112,.28);
+    box-shadow: 0 10px 26px -12px rgba(23,50,77,.35);
+  }
+  .org-node .name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.005em;
+  }
+  .org-node .role {
+    font-size: 12px;
+    color: var(--ink-500);
+    margin-top: 2px;
+  }
+  .org-node.vp .role {
+    color: var(--deep-blue-muted);
+  }
+  .org-node.sec {
+    background: var(--blue-100);
+    color: var(--blue-500);
+    border-color: rgba(0,122,255,.18);
+  }
+
+  .org-svg {
+    display: none;
+    width: 100%;
+    height: 40px;
+  }
+
+  .org-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .org-grid .org-node {
+    padding: 14px 10px;
+    min-width: 0;
+    min-height: 74px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .org-grid .org-node .name {
+    font-size: 14px;
+  }
+  .org-grid .org-node .role {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+
+  /* ============================================
+     SLIDE 6 — 各部门职能
+     ============================================ */
+  .depts { background: var(--bg-mist); }
+  .depts-header {
+    padding: 96px 96px 48px;
+    text-align: center;
+  }
+  .depts-header .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .depts-header h2 {
+    font-size: 60px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    color: var(--ink-900);
+  }
+  .depts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 96px 96px;
+  }
+  .dept {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    padding: 24px 24px 22px;
+    border: 1px solid var(--ink-100);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 200px;
+  }
+  .dept-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dept-num {
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--ink-400);
+  }
+  .dept-decor {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--bg-mist);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-500);
+    flex-shrink: 0;
+  }
+  .dept-decor svg { width: 18px; height: 18px; }
+  .dept-qc .dept-decor { background: var(--blue-100); color: var(--blue-500); }
+  .dept-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .dept-name {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin: 0;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+  }
+  .dept-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--blue-100);
+    color: var(--blue-500);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* ============================================
+     SLIDE 7 — 部门文化
+     ============================================ */
+  .culture { background: var(--bg-white); }
+  .culture-inner {
+    padding: 96px 96px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .culture-left .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .culture-left h2 {
+    font-size: 60px;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    color: var(--ink-900);
+    line-height: 1.1;
+    margin-bottom: 36px;
+  }
+  .culture-quote {
+    padding: 24px 28px;
+    border-radius: var(--radius-tile);
+    background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-2) 100%);
+    color: var(--deep-blue-text);
+    font-size: 17px;
+    line-height: 1.55;
+    letter-spacing: -.005em;
+    max-width: 480px;
+    position: relative;
+    border: 1px solid rgba(36,75,112,.22);
+    box-shadow: 0 14px 34px -24px rgba(23,50,77,.45);
+  }
+
+  .culture-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .value {
+    background: var(--bg-mist);
+    border-radius: var(--radius-card);
+    padding: 28px 28px 26px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .value-num {
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    color: var(--ink-400);
+    letter-spacing: .14em;
+  }
+  .value-title {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .value-sub {
+    font-size: 15px;
+    color: var(--ink-500);
+    line-height: 1.5;
+    margin-top: -4px;
+  }
+  .value-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .value-list li {
+    position: relative;
+    padding: 6px 0 6px 22px;
+    font-size: 13.5px;
+    color: var(--ink-700);
+    line-height: 1.55;
+  }
+  .value-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 13px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue-500);
+  }
+  .value-tips {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(0,122,255,.08);
+    font-size: 12.5px;
+    color: var(--blue-500);
+    line-height: 1.55;
+    margin-top: 2px;
+  }
+  .value-tips .tk { font-weight: 700; color: #0058b8; margin-right: 4px; }
+
+  /* ============================================
+     SLIDE 8 — 金字塔原理
+     ============================================ */
+  .pyramid { background: var(--bg-mist); }
+  .pyramid-header {
+    text-align: center;
+    padding: 96px 96px 48px;
+  }
+  .pyramid-header .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .pyramid-header h2 {
+    font-size: 60px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    color: var(--ink-900);
+    margin-bottom: 14px;
+  }
+  .pyramid-header p {
+    font-size: 18px;
+    color: var(--ink-500);
+  }
+  .pyramid-stack {
+    padding: 0 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .pyr-layer {
+    background: var(--bg-white);
+    border-radius: var(--radius-card);
+    padding: 20px 28px;
+    border: 1px solid var(--ink-100);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    transition: all .25s ease;
+    margin-bottom: 12px;
+  }
+  .pyr-layer:last-of-type { margin-bottom: 0; }
+  .pyr-layer:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .pyr-1 {
+    background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-2) 100%);
+    color: var(--deep-blue-text);
+    border-color: rgba(36,75,112,.28);
+    margin-left: auto;
+    margin-right: auto;
+    width: 70%;
+  }
+  .pyr-2 { margin-left: auto; margin-right: auto; width: 82%; }
+  .pyr-3 { margin-left: auto; margin-right: auto; width: 92%; }
+  .pyr-4 { width: 100%; }
+  .pyr-step {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--blue-100);
+    color: var(--blue-500);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "DM Mono", monospace;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .pyr-1 .pyr-step { background: rgba(255,255,255,.16); color: var(--deep-blue-text); }
+  .pyr-body { flex: 1; }
+  .pyr-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -.015em;
+    margin-bottom: 4px;
+  }
+  .pyr-1 .pyr-title { color: var(--deep-blue-text); }
+  .pyr-desc {
+    font-size: 13.5px;
+    color: var(--ink-500);
+    line-height: 1.55;
+  }
+  .pyr-1 .pyr-desc { color: var(--deep-blue-muted); }
+  .pyr-warn {
+    margin-top: 22px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding: 16px 22px;
+    border-radius: var(--radius-tile);
+    background: rgba(255,149,0,.08);
+    border: 1px solid rgba(255,149,0,.25);
+    font-size: 13px;
+    color: #b25e00;
+    line-height: 1.6;
+  }
+  .pyr-warn .lbl { font-weight: 700; color: #8a4d00; margin-right: 8px; }
+
+  /* ============================================
+     SLIDE 9 — 沟通标识 & 培训考核
+     ============================================ */
+  .comm { background: var(--bg-white); }
+  .comm-inner {
+    padding: 96px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .comm-col h3 {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .comm-col h2 {
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -.025em;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+  .sig-card {
+    background: var(--bg-mist);
+    border-radius: var(--radius-tile);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .sig-card:last-child { margin-bottom: 0; }
+  .sig-card .ttl {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin-bottom: 6px;
+    letter-spacing: -.005em;
+  }
+  .sig-card .desc {
+    font-size: 13px;
+    color: var(--ink-500);
+    line-height: 1.55;
+  }
+  .course {
+    background: var(--bg-mist);
+    border-radius: var(--radius-tile);
+    padding: 16px 22px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14.5px;
+    color: var(--ink-900);
+    font-weight: 500;
+  }
+  .course:last-of-type { margin-bottom: 0; }
+  .course .ico {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: var(--blue-100);
+    color: var(--blue-500);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    font-family: "DM Mono", monospace;
+    flex-shrink: 0;
+  }
+  .course-meta {
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--deep-blue) 0%, var(--deep-blue-2) 100%);
+    color: var(--deep-blue-muted);
+    border-radius: 12px;
+    font-size: 13px;
+    letter-spacing: .02em;
+    line-height: 1.55;
+    margin-top: 14px;
+  }
+  .course-meta b { color: var(--deep-blue-text); font-weight: 600; margin-right: 4px; }
+
+  /* ============================================
+     SLIDE 10 — 转正流程
+     ============================================ */
+  .flow { background: var(--bg-white); }
+  .flow-header {
+    padding: 96px 96px 40px;
+  }
+  .flow-header .label {
+    font-size: 13px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .flow-header h2 {
+    font-size: 56px;
+    font-weight: 600;
+    color: var(--ink-900);
+    letter-spacing: -.03em;
+    margin-bottom: 12px;
+  }
+  .flow-header p {
+    font-size: 17px;
+    color: var(--ink-500);
+  }
+  .flow-stage {
+    padding: 0 96px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: relative;
+  }
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+  }
+  .flow-row.scenarios {
+    gap: 16px;
+  }
+  .step {
+    flex: 1;
+    background: var(--bg-mist);
+    border-radius: var(--radius-card);
+    padding: 22px 20px 22px;
+    border: 1px solid var(--ink-100);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .step-conn {
+    align-self: center;
+    width: 32px;
+    flex: 0 0 32px;
+    color: var(--ink-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-conn svg { width: 14px; height: 14px; }
+  .step-num {
+    font-family: "DM Mono", monospace;
+    font-size: 10.5px;
+    color: var(--ink-400);
+    letter-spacing: .14em;
+    margin-bottom: 14px;
+  }
+  .step-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--blue-100);
+    color: var(--blue-500);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .step-icon svg { width: 20px; height: 20px; }
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-900);
+    margin-bottom: 8px;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+  }
+  .step-desc {
+    font-size: 12.5px;
+    color: var(--ink-500);
+    line-height: 1.55;
+    margin-top: auto;
+  }
+  .step.tag-green {
+    background: rgba(52,199,89,.10);
+    border-color: rgba(52,199,89,.25);
+  }
+  .step.tag-green .step-icon { background: rgba(52,199,89,.18); color: #1f7a37; }
+  .step.tag-green .step-num { color: #1f7a37; }
+  .step.tag-red {
+    background: rgba(255,59,48,.08);
+    border-color: rgba(255,59,48,.22);
+  }
+  .step.tag-red .step-icon { background: rgba(255,59,48,.14); color: #b33327; }
+  .step.tag-red .step-num { color: #b33327; }
+  .step.tag-amber {
+    background: rgba(255,149,0,.10);
+    border-color: rgba(255,149,0,.25);
+  }
+  .step.tag-amber .step-icon { background: rgba(255,149,0,.18); color: #b25e00; }
+  .step.tag-amber .step-num { color: #b25e00; }
+
+  /* ============================================
+     SLIDE 11 — End
+     ============================================ */
+  .end { background: var(--bg-white); color: var(--ink-800); }
+  .end-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(58% 58% at 50% 50%, rgba(0,122,255,.14) 0%, rgba(255,255,255,0) 72%),
+      radial-gradient(42% 38% at 76% 70%, rgba(88,86,214,.08) 0%, rgba(255,255,255,0) 68%),
+      var(--bg-white);
+  }
+  .end-inner {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+  }
+  .end-eyebrow {
+    font-size: 13px;
+    letter-spacing: .32em;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    margin-bottom: 32px;
+  }
+  .end-title {
+    font-size: 96px;
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.05;
+    color: var(--ink-900);
+    margin-bottom: 32px;
+  }
+  .end-sub {
+    font-size: 22px;
+    color: var(--ink-500);
+    margin-bottom: 48px;
+  }
+  .end-meta {
+    display: inline-flex;
+    gap: 18px;
+    align-items: center;
+    padding: 12px 22px;
+    border: 1px solid var(--ink-100);
+    border-radius: var(--radius-pill);
+    background: rgba(245,245,247,.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    font-size: 13px;
+    color: var(--ink-500);
+    letter-spacing: .04em;
+  }
+  .cover .chrome-light,
+  .end .chrome-light { color: var(--ink-500); }
+  .cover .chrome-light .brand,
+  .end .chrome-light .brand { color: var(--ink-700); }
+  .cover .page-no-light,
+  .end .page-no-light { color: var(--ink-400); }
+
+  /* ===== Controls ===== */
+  .controls {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    gap: 8px;
+    z-index: 50;
+  }
+  .ctrl {
+    width: 36px; height: 36px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--ink-100);
+    color: var(--ink-600);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .18s ease;
+  }
+  .ctrl:hover { background: var(--bg-white); color: var(--ink-900); box-shadow: var(--shadow-sm); }
+  .ctrl svg { width: 14px; height: 14px; }
+
+  .dots {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 50;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(60,60,67,.24);
+    transition: all .25s ease;
+    cursor: pointer;
+  }
+  .dot.active { width: 22px; border-radius: 999px; background: var(--blue-500); }
+
+  /* ===== Reveal animation ===== */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all .8s cubic-bezier(.2,.6,.2,1); }
+  .slide.active .reveal { opacity: 1; transform: none; }
+  .slide.active .reveal:nth-child(1) { transition-delay: 0.10s; }
+  .slide.active .reveal:nth-child(2) { transition-delay: 0.20s; }
+  .slide.active .reveal:nth-child(3) { transition-delay: 0.30s; }
+  .slide.active .reveal:nth-child(4) { transition-delay: 0.40s; }
+  .slide.active .reveal:nth-child(5) { transition-delay: 0.50s; }
+  .slide.active .reveal:nth-child(6) { transition-delay: 0.60s; }
+
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">    <section class="slide dark-slide cover active" data-no="01">
+      <div class="cover-bg"></div>
+      <div class="cover-grain"></div>
+      <div class="chrome chrome-light">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta">
+          <span>ONBOARDING</span>
+          <span class="dot-sep"></span>
+          <span>2026</span>
+        </div>
+      </div>
+      <div class="cover-content">
+        <div class="cover-eyebrow reveal">Quality Management Department</div>
+        <h1 class="cover-title reveal">品管部</h1>
+        <div class="cover-sub reveal">新人入职手册</div>
+        <div class="cover-meta reveal">
+          <span>Version</span>
+          <span class="dot"></span>
+                  <span style="font-family: 'DM Mono', monospace;">V1.0</span>
+        </div>
+      </div>
+      <div class="page-no page-no-light">01 / 12</div>
+    </section>
+
+
+        <section class="slide light-slide welcome" data-no="02">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta">
+          <span>WELCOME</span>
+        </div>
+      </div>
+      <div class="frame" style="justify-content:center; align-items:center;">
+        <div class="welcome-inner reveal">
+          <div class="hero-eyebrow">Welcome aboard</div>
+          <h1 class="hero-title">欢迎你的到来！</h1>
+          <div class="hero-divider"></div>
+          <p class="hero-sub">期待我们共同创造更多美好时刻</p>
+        </div>
+      </div>
+      <div class="page-no">02 / 12</div>
+    </section>
+
+
+        <section class="slide light-slide contents" data-no="03">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>CONTENTS</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="contents-header reveal">
+          <div class="label">Contents · 目录</div>
+          <h2>五个章节·认识我们</h2>
+        </div>
+        <div class="contents-grid reveal">
+          <div class="chapter">
+            <div class="chapter-num">01</div>
+            <div>
+              <div class="chapter-title">入职需知</div>
+              <div class="chapter-line"></div>
+              <div class="chapter-desc">工作时间、WiFi、系统账号等基础信息。</div>
+            </div>
+          </div>
+          <div class="chapter">
+            <div class="chapter-num">02</div>
+            <div>
+              <div class="chapter-title">部门文化</div>
+              <div class="chapter-line"></div>
+              <div class="chapter-desc">数据驱动，结果闭环。</div>
+            </div>
+          </div>
+          <div class="chapter">
+            <div class="chapter-num">03</div>
+            <div>
+              <div class="chapter-title">沟通与培训考核</div>
+              <div class="chapter-line"></div>
+              <div class="chapter-desc">署名规范、培训课程与考核节奏。</div>
+            </div>
+          </div>
+          <div class="chapter">
+            <div class="chapter-num">04</div>
+            <div>
+              <div class="chapter-title">组织架构与职能</div>
+              <div class="chapter-line"></div>
+              <div class="chapter-desc">品质部在六大部门中的位置与职责。</div>
+            </div>
+          </div>
+          <div class="chapter">
+            <div class="chapter-num">05</div>
+            <div>
+              <div class="chapter-title">间接人员转正流程</div>
+              <div class="chapter-line"></div>
+              <div class="chapter-desc">3 个月试用期的评估路径与情景分析。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">03 / 12</div>
+    </section>
+
+
+        <section class="slide mist-slide info" data-no="04">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>01 · 入职需知</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="info-header reveal">
+          <div>
+            <div class="label">Section 01</div>
+            <h2>入职需知</h2>
+          </div>
+          <div class="chip">首次登录后请立即更改初始密码</div>
+        </div>
+        <div class="info-grid reveal">
+
+          <!-- Card 1: 工作 & 食堂时间 -->
+          <div class="info-card">
+            <h3>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span>
+              工作 & 食堂时间
+            </h3>
+            <div>
+              <div class="time-row"><span class="k">上午</span><span class="v">08:00 – 12:00</span></div>
+              <div class="time-row"><span class="k">午休</span><span class="v">12:30 – 13:30</span></div>
+              <div class="time-row"><span class="k">下午</span><span class="v">13:30 – 17:30</span></div>
+              <div class="time-row"><span class="k">早餐</span><span class="v">04:30 – 08:30</span></div>
+              <div class="time-row"><span class="k">午餐</span><span class="v">12:00 – 13:30</span></div>
+              <div class="time-row"><span class="k">晚餐</span><span class="v">17:30 – 18:30</span></div>
+              <div class="time-row"><span class="k">加餐</span><span class="v">19:00 – 20:30</span></div>
+            </div>
+          </div>
+
+          <!-- Card 2: WiFi & 车辆 -->
+          <div class="info-card wifi-card">
+            <h3>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+              网络 & 入厂
+            </h3>
+            <div>
+              <div class="wifi-line"><span class="k">SSID</span><span class="v">TianMai</span></div>
+              <div class="wifi-line"><span class="k">PWD</span><span class="v">Tianmai@Admin</span></div>
+            </div>
+            <div class="note">
+              <span class="tag">Tips</span>
+              <span>机动车进厂区停放 5 个自然日（公出原因除外）以上未驶出，将取消车辆入厂权限，并对当事人记小过。</span>
+            </div>
+          </div>
+
+          <!-- Card 3: 系统 -->
+          <div class="info-card">
+            <h3>
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg></span>
+              内部系统
+            </h3>
+            <div>
+              <div class="wifi-line"><span class="k">eHR</span><span class="v">工号 / 身份证后 6 位</span></div>
+              <div class="wifi-line"><span class="k">路径</span><span class="v">企业微信 · 工作台</span></div>
+              <div class="wifi-line"><span class="k">Web</span><span class="v">https://qrcode.sz-tianmai.com/guide.html</span></div>
+            </div>
+            <div class="note">
+              <span>可参考文档：员工手册 V3.0、行政管理手册、出差管理规定、新人入职信息平台登录指南。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">04 / 12</div>
+    </section>
+
+        <section class="slide light-slide culture" data-no="05">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>02 · 部门文化</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="culture-inner">
+          <div class="culture-left reveal">
+            <div class="label">Culture · 02</div>
+            <h2>无数据，不决策。<br>凡事有交代，<br>件件有着落，<br>事事有回音。</h2>
+            <div class="culture-quote">
+              把这两条原则当作肌肉记忆：<br>用数据说话，用闭环交付。
+            </div>
+          </div>
+
+          <div class="culture-right reveal">
+            <div class="value">
+              <div class="value-num">VALUE · 01</div>
+              <div class="value-title">数据驱动</div>
+              <div class="value-sub">拒绝凭感觉决策</div>
+              <ul class="value-list">
+                <li>请使用具体的数据、图表和来源佐证你的结论。</li>
+                <li>数据本身就是判断力。</li>
+              </ul>
+              <div class="value-tips">
+                <span class="tk">新人 TIPS ·</span> 不知道怎么做的时候，先收集数据或寻找证据事实。
+              </div>
+            </div>
+
+            <div class="value">
+              <div class="value-num">VALUE · 02</div>
+              <div class="value-title">结果闭环</div>
+              <div class="value-sub">件件有着落，事事有回音</div>
+              <ul class="value-list">
+                <li>无论是阶段性进展，还是遇到了无法解决的困难，请主动同步信息。</li>
+                <li>任务开始要记下来，任务完成要与发起者确认。</li>
+              </ul>
+              <div class="value-tips">
+                <span class="tk">新人 TIPS ·</span> 收到任务后先记下来，是闭环的开始；任务完成后有效与发起者确认，是闭环的完成。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">05 / 12</div>
+    </section>
+
+
+        <section class="slide mist-slide pyramid" data-no="06">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>02 · 金字塔原理</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="pyramid-header reveal">
+          <div class="label">Pyramid Principle · 02</div>
+          <h2>先说结论，再展开原因。</h2>
+          <p>从结论到细节，从总到分。</p>
+        </div>
+
+        <div class="pyramid-stack reveal">
+
+          <div class="pyr-layer pyr-1">
+            <div class="pyr-step">1</div>
+            <div class="pyr-body">
+              <div class="pyr-title">先说结论 — The answer first</div>
+              <div class="pyr-desc">一句话把别人最想知道的说出来，而不是你的分析顺序。</div>
+            </div>
+          </div>
+
+          <div class="pyr-layer pyr-2">
+            <div class="pyr-step">2</div>
+            <div class="pyr-body">
+              <div class="pyr-title">原因分组 — MECE 并列结构</div>
+              <div class="pyr-desc">每一条都是平行结构，读起来顺畅、逻辑清晰。</div>
+            </div>
+          </div>
+
+          <div class="pyr-layer pyr-3">
+            <div class="pyr-step">3</div>
+            <div class="pyr-body">
+              <div class="pyr-title">每条向下展开 — 先总后分</div>
+              <div class="pyr-desc">细节永远不要直接推上来，要被一个小标题统领。</div>
+            </div>
+          </div>
+
+          <div class="pyr-layer pyr-4">
+            <div class="pyr-step">4</div>
+            <div class="pyr-body">
+              <div class="pyr-title">顺序自上而下</div>
+              <div class="pyr-desc">顺着读者需要写，而不是顺着自己的分析过程写。</div>
+            </div>
+          </div>
+
+          <div class="pyr-warn">
+            <span class="lbl">品质人常见误区 ·</span>
+            啰嗦、绕、别人没耐心；只汇报"发生了什么"，不汇报"所以怎样"——而你的"所以怎样"才是决策线想要的。
+          </div>
+        </div>
+      </div>
+      <div class="page-no">06 / 12</div>
+    </section>
+
+
+        <section class="slide light-slide comm" data-no="07">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>03 · 沟通 & 培训</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="comm-inner">
+          <div class="comm-col reveal">
+            <h3>Communication · 03</h3>
+            <h2>沟通标识规范</h2>
+
+            <div class="sig-card">
+              <div class="ttl">企微个签更改</div>
+              <div class="desc">在公司企微账号中将签名改为统一格式，体现部门文化。</div>
+            </div>
+
+            <div class="sig-card">
+              <div class="ttl">邮件 & Webex 署名 Guideline</div>
+              <div class="desc">参考下一页《邮件签名 & Webex 署名 Guideline》统一署名格式、字体、联系方式。</div>
+            </div>
+
+            <div class="sig-card">
+              <div class="ttl">数据驱动 · 结果闭环</div>
+              <div class="desc">这是部门每位成员默认的对外姿态，写进每一次沟通中。</div>
+            </div>
+          </div>
+
+          <div class="comm-col reveal">
+            <h3>Training · 入职 1 个月内</h3>
+            <h2>新人入职课程及考核</h2>
+
+            <div class="course">
+              <span class="ico">01</span>
+              <span>《从沟通到闭环》</span>
+            </div>
+            <div class="course">
+              <span class="ico">02</span>
+              <span>《How to answer the question》</span>
+            </div>
+
+            <div class="course-meta">
+              <b>考核方式：</b>每次培训后会有当堂测试，需要达到 85 分以上，否则需要补考。
+            </div>
+
+            <div class="sig-card" style="margin-top:18px;">
+              <div class="ttl">关键提醒</div>
+              <div class="desc">课程与考核节奏嵌入试用期，请同步给你的直属 leader。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">07 / 12</div>
+    </section>
+
+
+        <section class="slide light-slide signature" data-no="08">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>03 · 签名规范</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="signature-inner">
+          <div class="signature-header reveal">
+            <div>
+              <div class="signature-label">Signature · 03</div>
+              <h2>企微签名 &amp; 邮件签名 &amp; Webex 署名。</h2>
+            </div>
+          </div>
+
+          <div class="signature-modules reveal">
+            <div class="signature-module">
+              <div class="signature-module-head">
+                <h3>企微签名</h3>
+                <div class="num">01</div>
+              </div>
+              <div class="desc">用于企业微信个人签名，部门内统一使用同一句表达。</div>
+              <div class="wecom-sample">
+                <div class="k">WeCom signature</div>
+                <div class="v">🎯 数据驱动·结果闭环</div>
+              </div>
+              <div class="signature-note">进入企业微信个人资料后，将“个性签名”统一设置为以上内容。</div>
+            </div>
+
+            <div class="signature-module">
+              <div class="signature-module-head">
+                <h3>邮件签名</h3>
+                <div class="num">02</div>
+              </div>
+              <div class="desc">Helvetica 12 号；非苹果电脑使用 Arial 12 号。英文输入法使用半角。</div>
+              <div class="sig-list">
+                <div class="sig-item"><div class="sig-dept">QPM</div><div class="sig-main">Nancy Li | TianMai QPM</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">AIM</div><div class="sig-main">Aiden Miao | TianMai AIM</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">SQE</div><div class="sig-main">Ivy Zhang | TianMai SQE</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">QC</div><div class="sig-main">Harris Huang | TianMai QC</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">PQE</div><div class="sig-main">Wayde Wang | TianMai PQE</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">Rel-Lab</div><div class="sig-main">Kevin Zhou | TianMai Rel-Lab</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">Metrology</div><div class="sig-main">Ez Zheng | TianMai Metrology</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+                <div class="sig-item"><div class="sig-dept">QMS</div><div class="sig-main">Reina Chen | TianMai QMS</div><div class="sig-phone">+86 xxx-xxxx-xxxx</div></div>
+              </div>
+            </div>
+
+            <div class="signature-module">
+              <div class="signature-module-head">
+                <h3>Webex 署名</h3>
+                <div class="num">03</div>
+              </div>
+              <div class="desc">格式为：英文全名 - TnM 部门简称；“-” 左右都要留空格。</div>
+              <div class="sig-list">
+                <div class="sig-item"><div class="sig-dept">QPM</div><div class="sig-webex">Nancy Li - TnM QPM</div></div>
+                <div class="sig-item"><div class="sig-dept">AIM</div><div class="sig-webex">Aiden Miao - TnM AIM</div></div>
+                <div class="sig-item"><div class="sig-dept">SQE</div><div class="sig-webex">Ivy Zhang - TnM SQE</div></div>
+                <div class="sig-item"><div class="sig-dept">QC</div><div class="sig-webex">Harris Huang - TnM QC</div></div>
+                <div class="sig-item"><div class="sig-dept">PQE</div><div class="sig-webex">Wayde Wang - TnM PQE</div></div>
+                <div class="sig-item"><div class="sig-dept">Rel-Lab</div><div class="sig-webex">Kevin Zhou - TnM Rel-Lab</div></div>
+                <div class="sig-item"><div class="sig-dept">Metrology</div><div class="sig-webex">Ez Zheng - TnM Metrology</div></div>
+                <div class="sig-item"><div class="sig-dept">QMS</div><div class="sig-webex">Reina Chen - TnM QMS</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">08 / 12</div>
+    </section>
+
+
+        <section class="slide light-slide org" data-no="09">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>04 · 组织架构</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="org-inner">
+          <div class="org-left reveal">
+            <div class="label">Department · 04</div>
+            <h2>品质管理部<br>组织架构。</h2>
+            <p>品质管理部统筹全公司质量管理体系的运行与持续改进，是产品可靠性的最终守门人。</p>
+            <div class="org-contact">
+              <div class="row"><span class="k">邮箱</span><span class="v">Amis@sz-tianmai.com</span></div>
+              <div class="row"><span class="k">手机</span><span class="v">189-3785-0054</span></div>
+            </div>
+          </div>
+          <div class="org-right reveal">
+            <div class="org-chart">
+              <div class="org-top">
+                <div class="org-node vp">
+                  <div class="name">娄坛</div>
+                  <div class="role">VP</div>
+                </div>
+                <div class="org-node sec">
+                  <div class="name">武欣雨</div>
+                  <div class="role">文员</div>
+                </div>
+              </div>
+              <svg class="org-svg" viewBox="0 0 100 8" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- VP vertical line: col 4 center = 50% in viewBox -->
+                <line x1="50" y1="0" x2="50" y2="8" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <!-- Secretary vertical line: rightmost position = 100% in viewBox -->
+                <line x1="100" y1="0" x2="100" y2="8" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <!-- Horizontal rail spans full width -->
+                <line x1="0" y1="8" x2="100" y2="8" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <!-- 8 vertical ticks down to each team card. Centers match column centers -->
+                <line x1="6.25" y1="8" x2="6.25" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="18.75" y1="8" x2="18.75" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="31.25" y1="8" x2="31.25" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="43.75" y1="8" x2="43.75" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="56.25" y1="8" x2="56.25" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="68.75" y1="8" x2="68.75" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="81.25" y1="8" x2="81.25" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+                <line x1="93.75" y1="8" x2="93.75" y2="9" stroke="#d2d2d7" stroke-width="0.15" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <div class="org-grid">
+                <div class="org-node">
+                  <div class="name">李苗苗</div>
+                  <div class="role">QPM 经理</div>
+                </div>
+	                <div class="org-node">
+	                  <div class="name">缪卫东</div>
+	                  <div class="role">AIM 主管</div>
+	                </div>
+	                <div class="org-node">
+	                  <div class="name">张婷婷</div>
+	                  <div class="role">SQE 经理</div>
+	                </div>
+	                <div class="org-node">
+	                  <div class="name">黄辉</div>
+	                  <div class="role">QC 经理</div>
+	                </div>
+	                <div class="org-node">
+	                  <div class="name">王榕禛</div>
+	                  <div class="role">PQE 主管</div>
+	                </div>
+	                <div class="org-node">
+	                  <div class="name">周艳飞</div>
+	                  <div class="role">Rel-Lab 主管</div>
+	                </div>
+	                <div class="org-node">
+	                  <div class="name">郑开权</div>
+	                  <div class="role">Metrology-Lab 主管</div>
+                </div>
+                <div class="org-node">
+                  <div class="name">陈潇雨</div>
+                  <div class="role">体系管理部主管</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">09 / 12</div>
+    </section>
+
+
+        <section class="slide mist-slide depts" data-no="10">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>04 · 各部门职能</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="depts-header reveal">
+          <div class="label">Functions · 04</div>
+          <h2>六大部门，各司其职。</h2>
+        </div>
+        <div class="depts-grid reveal">
+          <div class="dept dept-qc">
+            <div class="dept-head">
+              <div class="dept-num">01</div>
+              <div class="dept-decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+            </div>
+            <div class="dept-body">
+              <div class="dept-name">品质管理部</div>
+              <span class="dept-tag">质量守门人</span>
+            </div>
+          </div>
+          <div class="dept">
+            <div class="dept-head">
+              <div class="dept-num">02</div>
+              <div class="dept-decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+            </div>
+            <div class="dept-body">
+              <div class="dept-name">生产制造部</div>
+              <span class="dept-tag">交付与产能</span>
+            </div>
+          </div>
+          <div class="dept">
+            <div class="dept-head">
+              <div class="dept-num">03</div>
+              <div class="dept-decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            </div>
+            <div class="dept-body">
+              <div class="dept-name">工艺研发部</div>
+              <span class="dept-tag">工艺创新</span>
+            </div>
+          </div>
+          <div class="dept">
+            <div class="dept-head">
+              <div class="dept-num">04</div>
+              <div class="dept-decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+            </div>
+            <div class="dept-body">
+              <div class="dept-name">研发部</div>
+              <span class="dept-tag">产品研发</span>
+            </div>
+          </div>
+          <div class="dept">
+            <div class="dept-head">
+              <div class="dept-num">05</div>
+              <div class="dept-decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg></div>
+            </div>
+            <div class="dept-body">
+              <div class="dept-name">业务运营部</div>
+              <span class="dept-tag">运营增长</span>
+            </div>
+          </div>
+          <div class="dept">
+            <div class="dept-head">
+              <div class="dept-num">06</div>
+              <div class="dept-decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            </div>
+            <div class="dept-body">
+              <div class="dept-name">业务支持部</div>
+              <span class="dept-tag">职能支持</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-no">10 / 12</div>
+    </section>
+
+
+        <section class="slide mist-slide flow" data-no="11">
+      <div class="chrome">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>05 · 转正流程</span></div>
+      </div>
+      <div class="frame" style="justify-content:center;">
+        <div class="flow-header reveal">
+          <div class="label">Probation · 05</div>
+          <h2>间接人员转正流程</h2>
+          <p>3 个月试用期，三个评估节点，三种情景分支。</p>
+        </div>
+
+        <div class="flow-stage reveal">
+          <div class="flow-row steps-row">
+            <div class="step">
+              <div class="step-num">STEP 01 · 入职 1 周</div>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="step-title">定制考核目标</div>
+              <div class="step-desc">直属领导为你定制 3 个月试用期考核目标。</div>
+            </div>
+
+            <div class="step-conn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+
+            <div class="step">
+	              <div class="step-num">STEP 02 · 入职 2.5 个月</div>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </div>
+              <div class="step-title">述职报告</div>
+	              <div class="step-desc">入职满 2.5 个月，进行述职报告。</div>
+            </div>
+
+            <div class="step-conn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+
+            <div class="step">
+              <div class="step-num">STEP 03 · 评估</div>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="step-title">VP &amp; 各部长评估</div>
+              <div class="step-desc">VP 及各部门长评估是否通过。</div>
+            </div>
+          </div>
+
+	          <div class="flow-row scenarios">
+            <div class="step tag-green">
+              <div class="step-num">SCENARIO A · 通过</div>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="step-title">提交考评表 · 转正</div>
+              <div class="step-desc">提交试用期考评表，走转正流程 — 结束。</div>
+            </div>
+
+            <div class="step tag-amber">
+              <div class="step-num">SCENARIO B · 延期</div>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="step-title">再次述职</div>
+              <div class="step-desc">延后一段时间后再次述职评估。</div>
+            </div>
+
+            <div class="step tag-red">
+              <div class="step-num">SCENARIO C · 不转正</div>
+              <div class="step-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </div>
+              <div class="step-title">结束</div>
+              <div class="step-desc">未通过评估，结束试用期。</div>
+            </div>
+          </div>
+        </div>
+        </div>
+      <div class="page-no">11 / 12</div>
+    </section>
+
+
+        <section class="slide dark-slide end" data-no="12">
+      <div class="end-bg"></div>
+      <div class="chrome chrome-light">
+        <div class="brand">苏州天脉 · 品质管理部</div>
+        <div class="meta"><span>THANK YOU</span></div>
+      </div>
+      <div class="frame" style="justify-content:center; align-items:center;">
+        <div class="end-inner reveal" style="opacity:1;">
+          <div class="end-eyebrow">Quality Management Department</div>
+          <h2 class="end-title">欢迎加入<br>品管部！</h2>
+          <div class="end-meta">
+            <span>苏州天脉 · 品质管理部</span>
+            <span style="opacity:.5;">·</span>
+            <span style="font-family:'DM Mono', monospace;">V1.0</span>
+            <span style="opacity:.5;">·</span>
+            <span style="font-family:'DM Mono', monospace;">2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="page-no page-no-light">12 / 12</div>
+    </section>
+
+
+    </div>
+
+  <!-- ===== Controls ===== -->
+  <div class="controls">
+    <button class="ctrl" id="prev" aria-label="上一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="ctrl" id="next" aria-label="下一页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div class="progress" id="progress"></div>
+</div>
+
+<script>
+  const deck = document.getElementById('deck');
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.getElementById('dots');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => go(i));
+    dots.appendChild(d);
+  });
+
+  function go(i) {
+    if (i < 0) i = 0;
+    if (i >= slides.length) i = slides.length - 1;
+    current = i;
+    deck.style.transform = `translateX(-${i * 100}vw)`;
+    document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    document.querySelectorAll('.slide').forEach((s, idx) => s.classList.toggle('active', idx === i));
+    progress.style.width = `${((i + 1) / slides.length) * 100}%`;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+
+  // Init progress
+  progress.style.width = `${(1 / slides.length) * 100}%`;
+</script>
+</body>
+</html>
